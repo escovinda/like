@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boot Like UID - ZAKI CHEAT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+    <style>
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            background: linear-gradient(135deg, #232526 0%, #414345 100%);
+            color: #fff;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            max-width: 420px;
+            width: 100%;
+            margin: 40px auto;
+            background: linear-gradient(120deg, #232526 60%, #ff512f 100%);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+            padding: 38px 28px 28px 28px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.7s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h2 {
+            text-align: center;
+            font-size: 2.3em;
+            margin-bottom: 18px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg,#ff512f,#dd2476);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .icon-top {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 8px;
+            animation: bounce 1.2s infinite alternate;
+        }
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-8px); }
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+        input[type="text"] {
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            font-size: 1.15em;
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            outline: none;
+            transition: box-shadow 0.2s;
+        }
+        input[type="text"]:focus {
+            box-shadow: 0 0 0 2px #ff512f;
+        }
+        button {
+            background: linear-gradient(90deg,#ff512f,#dd2476);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 16px 0;
+            font-size: 1.15em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: box-shadow 0.2s, transform 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            letter-spacing: 1px;
+        }
+        button:hover {
+            box-shadow: 0 4px 16px rgba(255,81,47,0.2);
+            transform: scale(1.04);
+        }
+        .loader {
+            border: 6px solid #f3f3f3;
+            border-top: 6px solid #ff512f;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        #loading {
+            animation: fadeIn 0.5s;
+        }
+        .loading-text {
+            font-size: 1.08em;
+            color: #ffd700;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .success {
+            background: rgba(35,37,38,0.55);
+            border-radius: 18px;
+            padding: 22px 18px;
+            margin-top: 22px;
+            font-size: 1.13em;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+            text-align: left;
+            animation: fadeIn 0.7s;
+            border: 2px solid #ff512f;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: box-shadow 0.3s, border 0.3s;
+        }
+        .success b {
+            color: #ff512f;
+        }
+        .success hr {
+            border:0;border-top:1.5px solid #ff512f;margin:10px 0;
+        }
+        .success .row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 7px;
+        }
+        .success .row .ri {
+            font-size: 1.2em;
+        }
+        .error {
+            color: #ff512f;
+            font-weight: bold;
+            margin-top: 14px;
+            background: rgba(255,81,47,0.08);
+            border-radius: 8px;
+            padding: 12px;
+            animation: fadeIn 0.5s;
+        }
+        .back {
+            margin-top: 28px;
+            text-align: center;
+        }
+        .back a {
+            color: #ffd700;
+            text-decoration: none;
+            font-size: 1.08em;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .back a:hover {
+            color: #ff512f;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon-top"><i class="ri-thumb-up-fill"></i></div>
+        <h2>ZAKI CHEAT</h2>
+        <form id="likeForm" method="get" onsubmit="return showLoading()">
+            <input type="text" name="uid" id="uid" placeholder="ID ..." required>
+            <input type="text" name="server" id="server" placeholder="server accunt ..." required>
+            <button type="submit" id="buffBtn">Buff Like</button>
+        </form>
+        <div id="loading" style="display:none;text-align:center;margin:20px 0;">
+            <div class="loader"></div>
+            <div class="loading-text">🔄 Tool Accepted...</div>
+        </div>
+        <script>
+        function showLoading() {
+            document.getElementById('buffBtn').disabled = true;
+            document.getElementById('loading').style.display = 'block';
+            // Cho phép submit form
+            return true;
+        }
+        window.onload = function() {
+            // Khi có kết quả trả về, ẩn loading
+            if (window.location.search.indexOf('uid=') !== -1 && window.location.search.indexOf('server=') !== -1) {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('buffBtn').disabled = false;
+            }
+        }
+        </script>
+        <style>
+        .loader {
+            border: 6px solid #f3f3f3;
+            border-top: 6px solid #ff512f;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .success {
+            background: rgba(35,37,38,0.55);
+            color: #fff;
+            border-radius: 18px;
+            padding: 22px 18px;
+            margin-top: 22px;
+            font-size: 1.13em;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+            text-align: left;
+            border: 2px solid #ff512f;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: box-shadow 0.3s, border 0.3s;
+        }
+        .success b {
+            color: #ff512f;
+        }
+        </style>
+        <script>document.getElementById("loading").style.display = "none";document.getElementById("buffBtn").disabled = false;</script><div class="success"><div class="row"><i class="ri-checkbox-circle-fill" style="color:#43e97b"></i><b>Buff Like !</b></div><hr><div class="row"><i class="ri-id-card-fill"></i> <b>UID:</b> 1256995201</div><div class="row"><i class="ri-user-3-fill"></i> <b>Nam:</b> 』3OKACHAذﻳﺐ『</div><div class="row"><i class="ri-server-fill"></i> <b>Server:</b> MOYEN-ORIENT AFRIQUE</div><div class="row"><i class="ri-thumb-up-fill"></i> <b>Like number :</b> 10190</div><div class="row"><i class="ri-add-circle-fill"></i> <b>Like plus :</b> 0</div><div class="row"><i class="ri-checkbox-circle-line"></i> <b>Like new:</b> 10190</div></div>        <div class="back"><a href="index.hp">← Prodected by zaki insta : zvvki_29</a></div>
+    </div>
+</body>
+</html>
